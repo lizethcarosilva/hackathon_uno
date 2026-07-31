@@ -191,6 +191,25 @@ a.channel-box:hover {
   color: #FFFFFF;
   white-space: nowrap;
 }
+
+.channel-value {
+  display: block;
+  font-family: var(--font-inter);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  
+  /* REGLAS CLAVE CONTRA DESBORDAMIENTO: */
+  white-space: normal;      
+  word-break: break-word;   
+  overflow-wrap: anywhere;  
+}
+
+.channel-box {
+  min-width: 0; 
+}
+
+/* carrito de compras */
 body.cart-body {
   background-color: var(--bg-cream);
   font-family: var(--font-inter);
