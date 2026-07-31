@@ -1,3 +1,193 @@
+/* FUENTE */
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* FOOTER GENERAL */
+.footer {
+    background-color: #F7E7A9;
+    padding: 25px 0 0 0;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* CONTENIDO INTERNO */
+.footer .row {
+    display: flex;
+    align-items: flex-start; /* 👈 clave para alinear todo */
+}
+
+/* COLUMNAS */
+.footer .col-md-2,
+.footer .col-md-3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* LOGO */
+.logo {
+    font-weight: 700;
+    color: #1F2A5A;
+}
+
+.logo span {
+    color: #FF4D5A;
+}
+
+/* DESCRIPCIÓN */
+.descripcion {
+    font-weight: 400;
+    color: #7A7D9C;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+/* TITULOS */
+.footer h5 {
+    font-weight: 600;
+    color: #1F2A5A;
+    margin-bottom: 15px;
+}
+
+.footer h5:hover {
+    color: #FF4D5A; /* rojo */
+    transform: translateX(5px);
+    transition: 0.3s;
+}
+
+/* LISTAS */
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer ul li {
+    margin-bottom: 6px;
+    color: #1F2A5A;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.footer ul li:hover {
+    color: #FF4D5A;
+}
+
+/* CONTACTO */
+.contacto {
+    text-align: left;
+}
+
+.contacto p {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin: 6px 0;
+}
+
+/* ICONOS CONTACTO */
+.contacto p i {
+    width: 20px;
+    text-align: center;
+    color: #FF4D5A;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.contacto p:hover i {
+    transform: scale(1.2);
+}
+
+/* ENLACES */
+.enlaces {
+    text-align: left;
+}
+
+/* SOCIAL (SÍGUENOS) */
+.social {
+    text-align: center;
+}
+
+/* IMAGEN */
+.pollito {
+    width: 180px;   
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px auto; 
+    }
+
+.footer {
+    position: relative;
+}
+
+/* ICONOS REDES */
+.icons {
+    margin-top: 10px;
+}
+
+.icons a {
+    font-size: 22px;
+    margin: 0 8px;
+    color: #FF4D5A;
+    transition: 0.3s;
+}
+
+.icons a:hover {
+    color: black;
+    transform: scale(1.2);
+}
+
+/* ICONOS GENERALES */
+i {
+    color: #FF4D5A;
+    font-size: 18px;
+}
+
+/* HORARIOS */
+.footer .col-md-2 {
+    text-align: left;
+}
+
+/* FOOTER ROJO (ABAJO) */
+.footer-bottom {
+    background-color: #FF4D5A;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    width: 100%;
+    margin: 0;
+}
+
+/* ASEGURAR CAPAS */
+.footer * {
+    position: relative;
+    z-index: 1;
+}
+
+.descripcion {
+    font-weight: bold;
+}
+
+.banner {
+    background-color: #1F2A5A; /* azul */
+    color: white;
+}
+
+.banner span {
+  color: #E63946; /* rojo acento */
+}
+
+.social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
 /* ==========================================
    VARIABLES DEL UI KIT
    ========================================== */
