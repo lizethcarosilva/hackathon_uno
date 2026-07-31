@@ -1,0 +1,434 @@
+/* ==========================================
+   VARIABLES DEL UI KIT
+   ========================================== */
+:root {
+  --bg-cream: #FFF8F2;       /* Fondo crema suave de la navbar */
+  --primary-red: #FF4D5A;    /* Rojo para los iconos SVG */
+  --text-dark: #1F2A5A;      /* Azul oscuro para los textos y la badge */
+  --font-inter: 'Inter', sans-serif;
+}
+
+/* ESTILOS DE LA NAVBAR */
+.sailor-navbar {
+  background-color: var(--bg-cream);
+  padding: 12px 28px;
+}
+
+/* Logo */
+.navbar-brand-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Enlaces de Navegación */
+.nav-custom-link {
+  font-family: var(--font-inter);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--text-dark) !important;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 !important;
+  text-decoration: none;
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+
+/* Iconos SVG del Menú */
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  stroke: var(--primary-red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+/* SECCIÓN CARRITO (EXTREMA DERECHA) */
+.cart-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Icono SVG del Carrito */
+.cart-icon {
+  width: 32px;
+  height: 32px;
+  stroke: var(--primary-red);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* Círculo indicador */
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -10px;
+  width: 18px;
+  height: 18px;
+  border: 1.8px solid var(--text-dark);
+  border-radius: 50%;
+  background-color: var(--bg-cream);
+  color: var(--primary-red);
+  font-family: var(--font-inter);
+  font-weight: 700;
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Efectos Hover */
+.nav-custom-link:hover, 
+.cart-wrapper:hover {
+  opacity: 0.75;
+}
+
+/*  CINTA DE CANALES DE CONTACTO */
+.contact-channels-section {
+  background-color: var(--bg-cream);
+}
+
+.channels-full-card {
+  background-color: var(--text-dark); /* #1F2A5A */
+  border-radius: 20px;
+  color: #FFFFFF;
+  box-shadow: 0 10px 25px rgba(31, 42, 90, 0.12);
+  /* Fondo sutil con trama de puntos */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.badge-tag {
+  background-color: rgba(255, 77, 90, 0.2);
+  color: var(--primary-red);
+  font-family: var(--font-inter);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 12px;
+  letter-spacing: 0.8px;
+}
+
+.channels-title {
+  font-family: 'Chewy', cursive;
+  font-size: 1.8rem;
+  color: #FFFFFF;
+}
+
+/* Tarjetas individuales de cada canal */
+.channel-box {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+/* Efecto al pasar el cursor (sólo para enlaces activos) */
+a.channel-box:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--primary-red);
+  transform: translateY(-2px);
+}
+
+/* Círculo para el icono */
+.icon-circle {
+  width: 36px;
+  height: 36px;
+  background-color: rgba(255, 77, 90, 0.15);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-circle svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--primary-red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* Textos de los canales */
+.channel-label {
+  display: block;
+  font-family: var(--font-inter);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--primary-red);
+  letter-spacing: 0.5px;
+}
+
+.channel-value {
+  display: block;
+  font-family: var(--font-inter);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   VARIABLES DEL UI KIT
+   ========================================== */
+:root {
+  --bg-cream: #FFF8F2;          /* Fondo crema exterior */
+  --bg-box-cream: #FFFBF7;      /* Fondo contenedor */
+  --pink-border: #FFCDD2;       /* Borde suave rosado */
+  --primary-red: #FF4D5A;       /* Rojo del UI Kit */
+  --text-dark: #1F2A5A;         /* Azul oscuro para títulos */
+  --font-chewy: 'Chewy', cursive;
+  --font-inter: 'Inter', sans-serif;
+}
+
+body.cart-body {
+  background-color: var(--bg-cream);
+  font-family: var(--font-inter);
+}
+
+/* Contenedor Principal con marco claro y borde redondeado */
+.cart-outer-container {
+  background-color: var(--bg-box-cream);
+  border: 1.5px solid var(--pink-border);
+  border-radius: 28px;
+  box-shadow: 0 8px 24px rgba(255, 205, 210, 0.2);
+}
+
+/* ==========================================
+   COLUMNA IZQUIERDA: PRODUCTOS SCROLLABLE
+   ========================================== */
+.cart-items-scroll-box {
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 12px;
+  /* Borde contenedor con Scroll suave */
+  border: 1.5px solid var(--pink-border);
+  border-radius: 20px;
+  padding: 16px;
+  background-color: #FFFFFF;
+}
+
+/* Personalización del Scrollbar */
+.cart-items-scroll-box::-webkit-scrollbar {
+  width: 8px;
+}
+.cart-items-scroll-box::-webkit-scrollbar-track {
+  background: #F1F1F1;
+  border-radius: 10px;
+}
+.cart-items-scroll-box::-webkit-scrollbar-thumb {
+  background: #E0E0E0;
+  border-radius: 10px;
+}
+
+/* Card de cada Producto */
+.cart-item-card {
+  border: 1.5px solid var(--pink-border);
+  border-radius: 16px;
+  padding: 12px 16px;
+  background-color: #FFFFFF;
+}
+
+.product-img-wrapper {
+  width: 90px;
+  height: 70px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--pink-border);
+  flex-shrink: 0;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-title {
+  font-family: var(--font-chewy);
+  font-size: 1.4rem;
+  color: #000000;
+  margin-bottom: 2px;
+}
+
+.product-desc {
+  font-size: 0.75rem;
+  color: #6c757d;
+  max-width: 200px;
+  line-height: 1.2;
+}
+
+/* Picker de Cantidad (- 2 +) */
+.quantity-picker {
+  border: 1px solid var(--primary-red);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  gap: 10px;
+  background-color: #FFFFFF;
+}
+
+.btn-qty {
+  background: none;
+  border: none;
+  color: var(--primary-red);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.qty-number {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #000000;
+}
+
+.product-price {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #000000;
+}
+
+/* Botón de Borrar (Basura) */
+.btn-delete {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--primary-red);
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-delete svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--primary-red);
+  stroke-width: 2;
+  fill: none;
+}
+
+.btn-delete:hover {
+  background-color: var(--primary-red);
+}
+
+.btn-delete:hover svg {
+  stroke: #FFFFFF;
+}
+
+/* ==========================================
+   COLUMNA DERECHA: RESUMEN DE LA ORDEN
+   ========================================== */
+.order-header-title {
+  font-family: var(--font-chewy);
+  font-size: 3.2rem;
+  color: var(--text-dark); /* Azul oscuro de la tipografía */
+}
+
+.cart-mascot-img {
+  height: 65px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Card del Resumen */
+.summary-card {
+  border: 1.5px solid var(--pink-border);
+  border-radius: 20px;
+  background-color: #FFFFFF;
+}
+
+/* Badge con pill roja para "Resumen de la orden" */
+.summary-badge {
+  background-color: var(--primary-red);
+  color: #FFFFFF;
+  font-family: var(--font-chewy);
+  font-size: 1.25rem;
+  padding: 6px 24px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+}
+
+.summary-details {
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.summary-icon {
+  width: 18px;
+  height: 18px;
+  fill: var(--primary-red);
+  flex-shrink: 0;
+}
+
+.summary-icon.large {
+  width: 22px;
+  height: 22px;
+}
+
+.price-val {
+  font-weight: 600;
+  color: #212529;
+}
+
+/* Línea Punteada */
+.dashed-divider {
+  border-top: 2px dashed var(--primary-red);
+  width: 100%;
+}
+
+.total-label {
+  font-family: var(--font-chewy);
+  font-size: 2.2rem;
+  color: var(--primary-red);
+  line-height: 1;
+}
+
+.total-amount {
+  font-family: var(--font-chewy);
+  font-size: 1.8rem;
+  color: var(--primary-red);
+  line-height: 1;
+}
+
+/* Botón Realizar Pedido */
+.btn-checkout {
+  border: 2.5px solid var(--text-dark);
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  color: var(--text-dark);
+  font-family: var(--font-chewy);
+  font-size: 1.8rem;
+  padding: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-checkout:hover {
+  background-color: var(--text-dark);
+  color: #FFFFFF;
+}
