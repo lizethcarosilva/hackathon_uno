@@ -48,7 +48,7 @@
 
                     <!-- INICIO -->
                     <li class="nav-item">
-                        <a class="nav-link nav-custom-link" href="#">
+                        <a class="nav-link nav-custom-link" href="#inicio">
                             <svg class="nav-icon" viewBox="0 0 24 24">
                                 <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10.5z"></path>
                                 <path d="M9 22V12h6v10"></path>
@@ -70,7 +70,7 @@
 
                     <!-- CONTACTO -->
                     <li class="nav-item">
-                        <a class="nav-link nav-custom-link" href="#">
+                        <a class="nav-link nav-custom-link" href="#contacto">
                             <svg class="nav-icon" viewBox="0 0 24 24">
                                 <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -99,8 +99,180 @@
         </div>
     </nav>
 
+    <!-- BANNER / HERO -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-5 hero-content">
+                    <h1 class="hero-title">
+                        SAILOR <span>FOOD</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Del mar a tu mesa.
+                        Sushi fresco, ramen artesanal y sabores auténticos
+                        preparados con pasión.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#catalogo" class="btn btn-order">
+                            Ordenar ahora
+                        </a>
+
+                        <a href="#catalogo" class="btn btn-menu">
+                            Ver menú →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 hero-right">
+                    <img src="../img/logo sin fondo.png" alt="Mascota" class="hero-mascot">
+
+                    <div class="offers">
+                        <div class="offer-card">
+                            <div class="offer-info">
+                                <span class="badge-off red">60%</span>
+                                <h5>OFF</h5>
+                                <p>En ramen</p>
+                            </div>
+                            <img src="../img/fideos.png" alt="Ramen">
+                        </div>
+
+                        <div class="offer-card">
+                            <div class="offer-info">
+                                <span class="badge-off purple">2X1</span>
+                                <h5>HOY</h5>
+                                <p>En Sushi</p>
+                            </div>
+                            <img src="../img/plato2.png" alt="Sushi">
+                        </div>
+
+                        <div class="offer-card">
+                            <div class="offer-info">
+                                <span class="badge-off pink">POSTRE</span>
+                                <h5>GRATIS</h5>
+                            </div>
+                            <img src="../img/mochidefresa.png" alt="Postre">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="catalog-page py-4 py-md-5">
+        <!-- Categorías -->
+        <nav class="catalog-categories shadow-sm d-flex align-items-stretch mb-4" aria-label="Categorías del menú">
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat is-active d-inline-flex align-items-center gap-2" type="button"
+                    data-category="recomendados">
+                    <img src="https://img.icons8.com/3d-fluency/24/star.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Recomendados</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="ramen">
+                    <img src="https://img.icons8.com/3d-fluency/24/noodles.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Ramen</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="sushi">
+                    <img src="https://img.icons8.com/3d-fluency/24/sushi.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Sushi</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="entradas">
+                    <img src="https://img.icons8.com/3d-fluency/24/spring-roll.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Entradas</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="postres">
+                    <img src="https://img.icons8.com/3d-fluency/24/cupcake.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Postres</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="bebidas">
+                    <img src="https://img.icons8.com/3d-fluency/24/soda.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Bebidas</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Título -->
+        <header class="row align-items-center catalog-hero mb-4 mb-md-5 g-3">
+            <div class="col-4 col-md-3 col-lg-2 text-center d-none d-md-block">
+                <img src="../assets/images/sushi_avatar.png" alt=""
+                    class="catalog-hero__decor img-fluid mx-auto">
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-8 text-center">
+                <h1 class="catalog-hero__title d-inline-flex align-items-center gap-2 gap-md-3 mb-2">
+                    <span class="sakura-icon" aria-hidden="true"></span>
+                    Catálogo
+                    <span class="sakura-icon" aria-hidden="true"></span>
+                </h1>
+                <p class="catalog-hero__subtitle mb-0">
+                    Explora nuestro menú y descubre tu próximo plato favorito
+                </p>
+            </div>
+
+            <div class="col-4 col-md-3 col-lg-2 text-center d-none d-md-block">
+                <img src="../assets/images/estructura.png" alt=""
+                    class="catalog-hero__decor img-fluid mx-auto">
+            </div>
+        </header>
+
+        <!-- Carrusel de productos -->
+        <section class="catalog-carousel position-relative" aria-label="Productos del catálogo">
+            <button class="btn catalog-arrow catalog-arrow--prev rounded-circle d-none d-md-grid" type="button"
+                id="catalogPrev" aria-label="Producto anterior">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="btn catalog-arrow catalog-arrow--next rounded-circle d-none d-md-grid" type="button"
+                id="catalogNext" aria-label="Producto siguiente">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+
+            <div class="catalog-viewport" id="catalogViewport" tabindex="0"
+                aria-label="Carrusel de productos, usa las flechas para navegar">
+                <div class="catalog-track d-flex align-items-center" id="catalogTrack">
+                </div>
+            </div>
+
+            <p class="catalog-empty text-center mt-4 mb-0 d-none" id="catalogEmpty">
+                Aún no hay productos en esta categoría.
+            </p>
+
+            <div class="catalog-dots d-flex justify-content-center flex-wrap gap-2" id="catalogDots"
+                aria-label="Paginación del catálogo"></div>
+        </section>
+    </section>
+
     <!-- CARRITO -->
-    <div class="container my-5">
+    <section id="carrito" class="container py-4 py-md-5">
 
         <!-- CONTENEDOR PRINCIPAL DEL CARRITO -->
         <div class="cart-outer-container p-4 p-md-5">
@@ -207,11 +379,11 @@
             </div>
         </div>
 
-    </div>
+    </section>
 
     <!-- CINTA DE CANALES DE CONTACTO DIRECTO -->
-    <div class="container my-5">
-        <section class="contact-channels-section my-4">
+    <section id="contacto" class="container py-4 py-md-5">
+        <div class="contact-channels-section">
             <div class="container-fluid px-0 px-md-4">
 
                 <div class="card channels-full-card border-0 overflow-hidden">
@@ -299,10 +471,10 @@
                 </div>
 
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
 
-    <!-- 
+    <!--
 ------------------------------------------
 script bootstrap
 ------------------------------------------ -->
@@ -389,7 +561,8 @@ script bootstrap
 script bootstrap
 ------------------------------------------ -->
 
-    <script type="module" src="../JS/app.js"></script>
+    <script src="../JS/products.js"></script>
+    <script src="../JS/app.js"></script>
     <script src="../JS/catalog.js"></script>
 </body>
 

@@ -1,3 +1,11 @@
+/* Los links del navbar (#inicio, #catalogo, #contacto) desplazan la
+   página en vez de recargarla; esto hace que el salto sea suave y que
+   la sección no quede tapada debajo del navbar, que es sticky */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 /* ===================================
    HERO
 =================================== */
@@ -775,6 +783,15 @@ body.cart-body {
   border-radius: 10px;
 }
 
+/* Mensaje cuando el carrito todavía no tiene productos */
+.cart-empty-msg {
+  padding: 60px 20px;
+  font-family: var(--font-chewy);
+  font-size: 1.4rem;
+  color: var(--text-dark);
+  opacity: 0.6;
+}
+
 /* Card de cada Producto */
 .cart-item-card {
   border: 1.5px solid var(--pink-border);
@@ -1408,17 +1425,17 @@ body {
     height: 42px;
     min-width: 42px;
     padding: 0;
-    background: var(--sf-red) !important;
-    color: var(--sf-white) !important;
+    background: transparent !important;
+    border: 2px solid var(--sf-red) !important;
+    color: var(--sf-red) !important;
     font-size: 1.1rem;
-    box-shadow: 0 6px 14px rgba(255, 63, 63, 0.35);
     place-items: center;
 }
 
 .product-card__cart:hover,
 .product-card__cart:focus {
-    background: #e63535 !important;
-    color: var(--sf-white) !important;
+    background: rgba(255, 63, 63, 0.1) !important;
+    color: var(--sf-red) !important;
     transform: scale(1.08);
 }
 
@@ -1444,7 +1461,7 @@ body {
     }
 
     50% {
-        transform: translateY(-6px) scale(1.08);
+        transform: translateY(-3px) scale(1.04);
     }
 }
 
