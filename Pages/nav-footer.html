@@ -6,28 +6,273 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    
     <!-- -------------------------------------------
     bootstrap 
     ------------------------------------------- -->
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="../Styles/Styles.css">
-    <!-- -------------------------------------------
-    bootstrap
-    ------------------------------------------- -->
 </head>
 
 <body>
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg sailor-navbar sticky-top">
+        <div class="container-fluid">
+
+            <!-- LOGO -->
+            <a class="navbar-brand me-4" href="#">
+                <img src="logo.png" alt="Sailor Food Logo" class="navbar-brand-logo">
+            </a>
+
+            <!-- Botón hamburguesa responsive -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sailorNavbar"
+                aria-controls="sailorNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Contenido de la navegación -->
+            <div class="collapse navbar-collapse" id="sailorNavbar">
+
+                <!-- ENLACES DEL MENÚ -->
+                <ul class="navbar-nav mx-auto gap-4 gap-lg-5 my-3 my-lg-0 align-items-center">
+
+                    <!-- INICIO -->
+                    <li class="nav-item">
+                        <a class="nav-link nav-custom-link" href="#">
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10.5z"></path>
+                                <path d="M9 22V12h6v10"></path>
+                            </svg>
+                            <span>INICIO</span>
+                        </a>
+                    </li>
+
+                    <!-- CATÁLOGO -->
+                    <li class="nav-item">
+                        <a class="nav-link nav-custom-link" href="#">
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                            <span>CATALOGO</span>
+                        </a>
+                    </li>
+
+                    <!-- CONTACTO -->
+                    <li class="nav-item">
+                        <a class="nav-link nav-custom-link" href="#">
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <span>CONTACTO</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- CARRITO (DERECHA) -->
+                <div class="d-flex align-items-center justify-content-center pt-2 pt-lg-0">
+                    <a href="#" class="cart-wrapper">
+                        <svg class="cart-icon" viewBox="0 0 24 24">
+                            <circle cx="8" cy="21" r="1"></circle>
+                            <circle cx="19" cy="21" r="1"></circle>
+                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12">
+                            </path>
+                        </svg>
+                        <span class="cart-badge">0</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="container my-5">
+
+        <!-- CINTA DE CANALES DE CONTACTO DIRECTO -->
+        <section class="contact-channels-section my-4">
+            <div class="container-fluid px-0 px-md-4">
+
+                <div class="card channels-full-card border-0 overflow-hidden">
+                    <div class="row g-0 align-items-center p-4 p-xl-4">
+
+                        <!-- TÍTULO DE LA SECCIÓN -->
+                        <div class="col-lg-3 col-12 text-center text-lg-start mb-3 mb-lg-0">
+                            <span class="badge-tag d-inline-block mb-1">¡HABLA CON NOSOTROS!</span>
+                            <h3 class="channels-title mb-0">Canales de Atención 🌸</h3>
+                        </div>
+
+                        <!-- CANALES EN FILA HORIZONTAL -->
+                        <div class="col-lg-9 col-12">
+                            <div class="row g-3 justify-content-center justify-content-lg-end">
+
+                                <!-- WHATSAPP -->
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <a href="https://wa.me/573001234567" target="_blank" class="channel-box">
+                                        <div class="icon-circle">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                                </path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="channel-label">WHATSAPP</span>
+                                            <span class="channel-value">+57 300 521 4526</span>
+                                        </div>
+                                    </a>
+                                </div>
+
+                                <!-- CORREO -->
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <a href="mailto:hola@sailorfood.com" class="channel-box">
+                                        <div class="icon-circle">
+                                            <svg viewBox="0 0 24 24">
+                                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="channel-label">EMAIL</span>
+                                            <span class="channel-value">sailorfood@gmail.com</span>
+                                        </div>
+                                    </a>
+                                </div>
+
+                                <!-- UBICACIÓN -->
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <div class="channel-box">
+                                        <div class="icon-circle">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                                <circle cx="12" cy="10" r="3"></circle>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="channel-label">UBICACIÓN</span>
+                                            <span class="channel-value">Calle 1 #12-25 Bogotá</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- HORARIOS -->
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <div class="channel-box">
+                                        <div class="icon-circle">
+                                            <svg viewBox="0 0 24 24">
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                                <polyline points="12 6 12 12 16 14"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="channel-label">HORARIO</span>
+                                            <span class="channel-value">12:00 PM - 10:00 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
 
 
 
-<!-- 
+<footer class="footer">
+
+    <div class="container">
+    <div class="row">
+
+    <!-- Descripción -->
+    <div class="col-md-2">
+        <h4 class="logo">Sailor <span>Food</span></h4>
+        <p class="descripcion">
+            <i class="bi bi-egg-fried"></i>
+        Disfruta de una auténtica comida japonesa con un toque kawaii,
+        frescos ingredientes y sabores únicos 
+        </p>
+    </div>
+
+    <!-- Enlaces -->
+        <div class="col-md-2 enlaces">
+    <h5>
+    <i class="bi bi-grid"></i>
+        ENLACES
+    </h5>
+
+    <ul>
+        <li>Inicio</li>
+        <li>Menú</li>
+        <li>Nosotros</li>
+        <li>Contacto</li>
+    </ul>
+</div>
+
+    <!--  Horarios -->
+    <div class="col-md-2 horario">
+    <h5>
+    <i class="bi bi-clock"></i>
+        HORARIOS
+    </h5>
+
+    <p>Lunes a viernes<br>12:00 - 10 pm</p>
+    <p>Sábados y domingos<br>12:00 - 10 pm</p>
+</div>
+
+    <!-- Contacto -->
+<div class="col-md-2 contacto">
+    <h5>
+    <i class="bi bi-chat-dots"></i>
+        CONTACTO
+    </h5>
+
+    <p><i class="bi bi-envelope-fill"></i> correo@sailorfood.com</p>
+    <p><i class="bi bi-geo-alt-fill"></i> Bogotá, Colombia</p>
+    <p><i class="bi bi-whatsapp"></i> +57 300 123 4567</p>
+</div>
+
+    <!-- Redes -->
+<div class="col-md-3 social">
+    <h5>SÍGUENOS</h5>
+
+    <img src="siguenos.png" alt="pollito" class="pollito">
+
+    <div class="icons">
+    <a href="#"><i class="bi bi-tiktok"></i></a>
+    <a href="#"><i class="bi bi-instagram"></i></a>
+    <a href="#"><i class="bi bi-facebook"></i></a>
+    <a href="#"><i class="bi bi-youtube"></i></a>
+    </div>
+    </div>
+</div>
+</div>
+    <!-- Barra roja -->
+<div class="footer-bottom">
+    © 2026 Sailor Food - Todos los derechos reservados
+</div>
+
+</footer>
+
+
+
+        <!-- 
 ------------------------------------------
 script bootstrap
 ------------------------------------------ -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-<!-- 
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+        <!-- 
 ------------------------------------------
 script bootstrap
 ------------------------------------------ -->
