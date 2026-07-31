@@ -143,5 +143,3 @@ const products = [
         "Postre"
     ),
 ]
-
-export { Product, products }
