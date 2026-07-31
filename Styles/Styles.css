@@ -329,6 +329,7 @@ i {
   gap: 12px;
   text-decoration: none;
   transition: all 0.25s ease;
+  height: 100%;
 }
 
 /* Efecto al pasar el cursor (sólo para enlaces activos) */

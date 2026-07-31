@@ -236,8 +236,11 @@
         <img src="${product.image}" alt="${product.name}"
              class="product-card__img w-100 h-100 object-fit-cover">`;
 
-    // Arma el HTML de una tarjeta con los datos del producto
-    const cardHTML = (product) => `
+    // Arma el HTML de una tarjeta con los datos del producto.
+    // "index" es la posición del producto en PRODUCTS, y coincide con la
+    // posición del mismo producto en JS/products.js: por eso el botón del
+    // carrito lo guarda en data-cart-index para poder llamar addToCart(index).
+    const cardHTML = (product, index) => `
         <article class="card product-card border-0 shadow-sm"
                  data-category="${product.categories.join(" ")}"
                  data-id="${product.id}" tabindex="0">
@@ -259,7 +262,7 @@
                 <div class="product-card__footer d-flex align-items-center justify-content-between mt-auto">
                     <span class="product-card__price fw-bold">${formatPrice(product.price)}</span>
                     <button class="btn product-card__cart rounded-circle d-grid place-items-center" type="button"
-                            aria-label="Agregar ${product.name} al carrito">
+                            data-cart-index="${index}" aria-label="Agregar ${product.name} al carrito">
                         <i class="bi bi-cart3"></i>
                     </button>
                 </div>
@@ -380,7 +383,7 @@
     };
 
     // Dibujamos todas las tarjetas en la página
-    track.innerHTML = PRODUCTS.map(cardHTML).join("");
+    track.innerHTML = PRODUCTS.map((product, index) => cardHTML(product, index)).join("");
     setupImageFallback();
 
     // dragged sirve para saber si el usuario estaba arrastrando la tarjeta,
@@ -388,6 +391,14 @@
     let dragged = false;
 
     track.addEventListener("click", (event) => {
+        // Botón del carrito: agrega el producto y no selecciona la tarjeta
+        const cartBtn = event.target.closest(".product-card__cart");
+        if (cartBtn) {
+            const cartIndex = Number(cartBtn.dataset.cartIndex);
+            if (typeof window.addToCart === "function") window.addToCart(cartIndex);
+            return;
+        }
+
         if (dragged) {
             dragged = false;
             return;
@@ -401,6 +412,10 @@
     });
 
     track.addEventListener("keydown", (event) => {
+        // Si el foco está en el botón del carrito, lo dejamos actuar solo
+        // (Enter/Espacio ya disparan su click de forma nativa)
+        if (event.target.closest(".product-card__cart")) return;
+
         const card = event.target.closest(".product-card");
         if (!card || (event.key !== "Enter" && event.key !== " ")) return;
 

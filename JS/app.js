@@ -1,5 +1,5 @@
 import { Product, products } from "./products.js"
-const imagesPath = `..assets/`;
+const imagesPath = "../assets/";
 class Item {
     constructor(product, amount) {
         this.product = product;
@@ -31,10 +31,23 @@ function addToCart(index) {
     cartList.push(item);
     saveCart();
     renderizeCartList();
+    updateCartBadge();
+}
+
+// Suma la cantidad de todos los productos del carrito y la muestra
+// en el circulito rojo del ícono del carrito de la navbar
+function updateCartBadge() {
+    const total = cartList.reduce((sum, item) => sum + item.amount, 0);
+    document.querySelectorAll(".cart-badge").forEach(badge => {
+        badge.textContent = total;
+    });
 }
 
 function renderizeCartList() {
+    // Si la página no tiene la sección del carrito, no hay nada que dibujar
     const container = document.getElementById("cart-items-container");
+    if (!container) return;
+
     container.innerHTML = "";
     cartList.forEach(item => {
         container.innerHTML += `
@@ -66,3 +79,12 @@ function renderizeCartList() {
             </div>`;
     });
 }
+
+// Muestra lo que ya estaba guardado en el carrito apenas carga la página
+renderizeCartList();
+updateCartBadge();
+
+// catalog.js es un script normal (no un módulo), así que no puede hacer
+// import de este archivo. Por eso addToCart se deja aquí, en window,
+// para que el botón del carrito de cada tarjeta lo pueda llamar.
+window.addToCart = addToCart;
