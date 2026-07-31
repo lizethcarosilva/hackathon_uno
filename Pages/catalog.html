@@ -1,36 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Catálogo | Sailor Food</title>
 
-    <!-- -------------------------------------------
-    bootstrap 
-    ------------------------------------------- -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../Styles/Styles.css">
-    <!-- -------------------------------------------
-    bootstrap
-    ------------------------------------------- -->
 </head>
 
-<body>
+<body class="bg-sf-cream">
 
+    <main class="catalog-page py-4 py-md-5">
+        <!-- Categorías -->
+        <nav class="catalog-categories shadow-sm d-flex align-items-stretch mb-4" aria-label="Categorías del menú">
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat is-active d-inline-flex align-items-center gap-2" type="button"
+                    data-category="recomendados">
+                    <img src="https://img.icons8.com/3d-fluency/24/star.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Recomendados</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="ramen">
+                    <img src="https://img.icons8.com/3d-fluency/24/noodles.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Ramen</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="sushi">
+                    <img src="https://img.icons8.com/3d-fluency/24/sushi.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Sushi</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="entradas">
+                    <img src="https://img.icons8.com/3d-fluency/24/spring-roll.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Entradas</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="postres">
+                    <img src="https://img.icons8.com/3d-fluency/24/cupcake.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Postres</span>
+                </button>
+            </div>
+            <span class="catalog-cat__divider" aria-hidden="true"></span>
+            <div class="catalog-cat-cell">
+                <button class="btn catalog-cat d-inline-flex align-items-center gap-2" type="button"
+                    data-category="bebidas">
+                    <img src="https://img.icons8.com/3d-fluency/24/soda.png" alt="" width="24" height="24"
+                        class="catalog-cat__icon">
+                    <span>Bebidas</span>
+                </button>
+            </div>
+        </nav>
 
+        <!-- Título -->
+        <header class="row align-items-center catalog-hero mb-4 mb-md-5 g-3">
+            <div class="col-4 col-md-3 col-lg-2 text-center d-none d-md-block">
+                <img src="../assets/images/sushi_avatar.png" alt=""
+                    class="catalog-hero__decor img-fluid mx-auto">
+            </div>
 
-<!-- 
-------------------------------------------
-script bootstrap
------------------------------------------- -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-<!-- 
-------------------------------------------
-script bootstrap
------------------------------------------- -->
+            <div class="col-12 col-md-6 col-lg-8 text-center">
+                <h1 class="catalog-hero__title d-inline-flex align-items-center gap-2 gap-md-3 mb-2">
+                    <span class="sakura-icon" aria-hidden="true"></span>
+                    Catálogo
+                    <span class="sakura-icon" aria-hidden="true"></span>
+                </h1>
+                <p class="catalog-hero__subtitle mb-0">
+                    Explora nuestro menú y descubre tu próximo plato favorito
+                </p>
+            </div>
+
+            <div class="col-4 col-md-3 col-lg-2 text-center d-none d-md-block">
+                <img src="../assets/images/estructura.png" alt=""
+                    class="catalog-hero__decor img-fluid mx-auto">
+            </div>
+        </header>
+
+        <!-- Carrusel de productos -->
+        <section class="catalog-carousel position-relative" aria-label="Productos del catálogo">
+            <button class="btn catalog-arrow catalog-arrow--prev rounded-circle d-none d-md-grid" type="button"
+                id="catalogPrev" aria-label="Producto anterior">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="btn catalog-arrow catalog-arrow--next rounded-circle d-none d-md-grid" type="button"
+                id="catalogNext" aria-label="Producto siguiente">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+
+            <div class="catalog-viewport" id="catalogViewport" tabindex="0"
+                aria-label="Carrusel de productos, usa las flechas para navegar">
+                <div class="catalog-track d-flex align-items-center" id="catalogTrack">
+                </div>
+            </div>
+
+            <p class="catalog-empty text-center mt-4 mb-0 d-none" id="catalogEmpty">
+                Aún no hay productos en esta categoría.
+            </p>
+
+            <div class="catalog-dots d-flex justify-content-center flex-wrap gap-2" id="catalogDots"
+                aria-label="Paginación del catálogo"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="../Scripts/catalog.js"></script>
 </body>
 
 </html>

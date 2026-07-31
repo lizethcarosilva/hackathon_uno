@@ -1,0 +1,553 @@
+:root {
+    --sf-red: #ff3f3f;
+    --sf-pink: #ff7c9d;
+    --sf-navy: #121a3b;
+    --sf-cream: #fff5f2;
+    --sf-white: #ffffff;
+    --sf-orange: #ffa535;
+    --sf-yellow: #ffb82e;
+    --sf-blue: #4682b4;
+    --sf-gray: #ebebeb;
+    --sf-text-muted: #6b7280;
+    --sf-shadow: 0 8px 24px rgba(18, 26, 59, 0.08);
+    --sf-radius: 15px;
+    --sf-content-padding-x: 126px;
+    --bs-border-radius: 15px;
+    --bs-border-radius-sm: 15px;
+    --bs-border-radius-lg: 15px;
+    --bs-border-radius-xl: 15px;
+    --bs-border-radius-xxl: 15px;
+    --font-display: "Chewy", system-ui, sans-serif;
+    --font-body: "Poppins", system-ui, sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--sf-navy);
+    min-height: 100vh;
+}
+
+.bg-sf-cream {
+    background-color: var(--sf-cream) !important;
+}
+
+/* ---------- Página catálogo ---------- */
+.catalog-page {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--sf-content-padding-x);
+}
+
+/* ---------- Categorías (Bootstrap + custom) ---------- */
+.catalog-categories {
+    width: 100%;
+    height: 90px;
+    padding: 15px 30px;
+    background: var(--sf-white);
+    border-radius: var(--sf-radius);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+}
+
+.catalog-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.catalog-cat-cell {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.catalog-cat__divider {
+    width: 1px;
+    flex-shrink: 0;
+    align-self: stretch;
+    background: rgba(255, 124, 157, 0.45);
+    margin: 0;
+}
+
+.catalog-cat {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    padding: 10px 16px;
+    border-radius: 15px !important;
+    color: var(--sf-navy);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    border: none;
+    white-space: nowrap;
+    background: transparent;
+    box-shadow: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.catalog-cat:hover,
+.catalog-cat:focus {
+    background: rgba(255, 63, 63, 0.08);
+    color: var(--sf-navy);
+}
+
+.catalog-cat.is-active,
+.catalog-cat.is-active:hover,
+.catalog-cat.is-active:focus {
+    background: var(--sf-red) !important;
+    color: var(--sf-white) !important;
+    border-radius: 15px !important;
+}
+
+.catalog-cat__icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* ---------- Hero / título ---------- */
+.catalog-hero {
+    min-height: 120px;
+}
+
+.catalog-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    color: var(--sf-navy);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.sakura-icon {
+    width: 26px;
+    height: 26px;
+    display: inline-block;
+    background: radial-gradient(circle at 50% 50%, #ff7c9d 0 28%, transparent 29%),
+        radial-gradient(circle at 50% 18%, #ff3f3f 0 22%, transparent 23%),
+        radial-gradient(circle at 82% 38%, #ff3f3f 0 22%, transparent 23%),
+        radial-gradient(circle at 68% 78%, #ff3f3f 0 22%, transparent 23%),
+        radial-gradient(circle at 32% 78%, #ff3f3f 0 22%, transparent 23%),
+        radial-gradient(circle at 18% 38%, #ff3f3f 0 22%, transparent 23%);
+    flex-shrink: 0;
+}
+
+.catalog-hero__subtitle {
+    font-size: 0.95rem;
+    color: var(--sf-navy);
+    opacity: 0.85;
+}
+
+.catalog-hero__decor {
+    max-width: 130px;
+    animation: floatDecor 3.5s ease-in-out infinite;
+}
+
+@keyframes floatDecor {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ---------- Carrusel ---------- */
+.catalog-carousel {
+    /* --cards es cuántas tarjetas caben en la fila. El JS usa esta
+       variable para calcular el ancho de cada tarjeta (--card-w) */
+    --cards: 4;
+    --card-gap: 20px;
+    --card-w: 260px;
+    --card-scale: 1.18;
+    width: 100%;
+}
+
+.catalog-viewport {
+    width: 100%;
+    position: relative;
+    /* el JS calcula el alto que necesita la tarjeta grande y lo pone
+       aquí como min-height, así nunca se corta */
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.catalog-viewport:focus-visible {
+    outline: 2px solid var(--sf-pink);
+    outline-offset: 4px;
+    border-radius: var(--sf-radius);
+}
+
+.catalog-track {
+    position: relative;
+    width: max-content;
+    /* sin esto las tarjetas se encogerían para caber todas juntas */
+    flex-shrink: 0;
+    gap: var(--card-gap);
+    transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+}
+
+.catalog-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    place-items: center;
+    transform: translateY(-50%);
+    background: var(--sf-white) !important;
+    color: var(--sf-navy) !important;
+    border: 1.5px solid rgba(255, 124, 157, 0.45) !important;
+    box-shadow: var(--sf-shadow);
+    font-size: 1.15rem;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.catalog-arrow--prev {
+    left: -18px;
+}
+
+.catalog-arrow--next {
+    right: -18px;
+}
+
+.catalog-arrow:hover:not(:disabled),
+.catalog-arrow:focus:not(:disabled) {
+    background: var(--sf-red) !important;
+    color: var(--sf-white) !important;
+}
+
+.catalog-arrow:disabled {
+    opacity: 0.35;
+}
+
+.catalog-empty {
+    color: var(--sf-text-muted);
+    font-size: 0.95rem;
+}
+
+/* ---------- Cards (Bootstrap card + custom) ---------- */
+.product-card {
+    flex: 0 0 var(--card-w);
+    max-width: var(--card-w);
+    background: var(--sf-white);
+    border: 1.5px solid rgba(255, 124, 157, 0.35) !important;
+    border-radius: var(--sf-radius) !important;
+    padding: 12px;
+    cursor: pointer;
+    transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease,
+        opacity 0.3s ease;
+    opacity: 0.85;
+}
+
+.product-card:focus-visible {
+    outline: 2px solid var(--sf-pink);
+    outline-offset: 3px;
+}
+
+/* tarjeta seleccionada: más grande y con la descripción visible */
+.product-card.is-center {
+    transform: scale(var(--card-scale));
+    opacity: 1;
+    border-color: rgba(255, 63, 63, 0.5) !important;
+    box-shadow: 0 14px 36px rgba(18, 26, 59, 0.16) !important;
+    z-index: 2;
+    cursor: default;
+}
+
+.product-card.is-hidden {
+    display: none !important;
+}
+
+.product-card__media {
+    position: relative;
+    aspect-ratio: 1 / 0.95;
+    background: linear-gradient(160deg, #ffe8ef, #fff7f2);
+    border-radius: var(--sf-radius) !important;
+}
+
+/* Brillo que pasa por la foto de la tarjeta seleccionada cada 60 segundos */
+.product-card.is-center .product-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(115deg,
+            transparent 40%,
+            rgba(255, 255, 255, 0.75) 50%,
+            transparent 60%);
+    transform: translateX(-150%);
+    animation: cardShine 60s ease-in-out infinite;
+}
+
+@keyframes cardShine {
+    0% {
+        transform: translateX(-150%);
+    }
+
+    3% {
+        transform: translateX(150%);
+    }
+
+    100% {
+        transform: translateX(150%);
+    }
+}
+
+/* ---------- Sticker de promoción (esquina superior derecha) ---------- */
+.product-card__promo {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    min-width: 56px;
+    height: 26px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    border: none;
+    background: var(--sf-red);
+    color: var(--sf-white);
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(18, 26, 59, 0.22);
+    /* lo inclina hacia la derecha */
+    transform: rotate(10deg);
+}
+
+.product-card__promo--blue {
+    background: var(--sf-blue);
+}
+
+.product-card__promo--navy {
+    background: var(--sf-navy);
+}
+
+.product-card__promo--orange {
+    background: var(--sf-orange);
+}
+
+.product-card__promo--red {
+    background: var(--sf-red);
+}
+
+.badge-pill {
+    border-radius: var(--sf-radius) !important;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 5px 10px;
+}
+
+.badge-pill--popular {
+    background: var(--sf-red) !important;
+    color: var(--sf-white);
+}
+
+.badge-deal {
+    min-width: 44px;
+    height: 44px;
+    padding: 4px 6px;
+    border-radius: 50% !important;
+    display: grid;
+    place-items: center;
+    color: var(--sf-white);
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.badge-deal--blue {
+    background: var(--sf-blue) !important;
+}
+
+.badge-deal--navy {
+    background: var(--sf-navy) !important;
+    border-radius: var(--sf-radius) !important;
+    min-width: 54px;
+    height: auto;
+    padding: 6px 8px;
+}
+
+.badge-deal--orange {
+    background: var(--sf-orange) !important;
+    border-radius: var(--sf-radius) !important;
+    min-width: 54px;
+    height: auto;
+    padding: 6px 8px;
+}
+
+.product-card__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--sf-navy);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+}
+
+/* la descripción sólo se ve en la tarjeta seleccionada */
+.product-card__desc {
+    display: none;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--sf-text-muted);
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-card.is-center .product-card__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    font-size: 0.72rem;
+}
+
+.product-card__stars {
+    color: var(--sf-yellow);
+    font-size: 0.85rem;
+}
+
+.product-card__price {
+    font-size: 1.15rem;
+    color: var(--sf-red);
+}
+
+.product-card__cart {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    padding: 0;
+    background: var(--sf-red) !important;
+    color: var(--sf-white) !important;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 14px rgba(255, 63, 63, 0.35);
+    place-items: center;
+}
+
+.product-card__cart:hover,
+.product-card__cart:focus {
+    background: #e63535 !important;
+    color: var(--sf-white) !important;
+    transform: scale(1.08);
+}
+
+.product-card__cart:active {
+    transform: scale(0.96);
+}
+
+/* El carrito de la tarjeta seleccionada se mueve cada medio segundo */
+.product-card.is-center .product-card__cart {
+    animation: cartBounce 0.5s ease-in-out infinite;
+}
+
+.product-card.is-center .product-card__cart:hover,
+.product-card.is-center .product-card__cart:focus {
+    animation-play-state: paused;
+}
+
+@keyframes cartBounce {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-6px) scale(1.08);
+    }
+}
+
+/* ---------- Dots ---------- */
+.catalog-dots {
+    /* un poco de espacio para que no queden pegados a la tarjeta */
+    margin-top: 22px;
+    position: relative;
+    z-index: 1;
+}
+
+.catalog-dot {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f3c4cd;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.catalog-dot.is-active {
+    background: var(--sf-red);
+    transform: scale(1.15);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+    :root {
+        --sf-content-padding-x: 64px;
+    }
+
+    .catalog-carousel {
+        --cards: 3;
+        --card-scale: 1.14;
+    }
+}
+
+@media (max-width: 900px) {
+    .catalog-categories {
+        padding: 15px 20px;
+    }
+
+    .catalog-cat-cell {
+        flex: 0 0 auto;
+    }
+
+    .catalog-cat {
+        font-size: 0.75rem;
+        padding: 8px 12px;
+    }
+
+    .catalog-carousel {
+        --cards: 2;
+        --card-gap: 16px;
+        --card-scale: 1.1;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --sf-content-padding-x: 20px;
+    }
+
+    .catalog-carousel {
+        --cards: 1.35;
+        --card-gap: 14px;
+        --card-scale: 1.05;
+    }
+
+    .product-card__promo {
+        min-width: 44px;
+        height: 44px;
+        font-size: 0.55rem;
+    }
+}
