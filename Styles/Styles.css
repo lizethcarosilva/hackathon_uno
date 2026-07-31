@@ -2,9 +2,6 @@
    VARIABLES DEL UI KIT
    ========================================== */
 :root {
-  --bg-cream: #FFF8F2;       /* Fondo crema suave de la navbar */
-  --primary-red: #FF4D5A;    /* Rojo para los iconos SVG */
-  --text-dark: #1F2A5A;      /* Azul oscuro para los textos y la badge */
   --bg-cream: #FFF8F2;          /* Fondo crema exterior */
   --bg-box-cream: #FFFBF7;      /* Fondo contenedor */
   --pink-border: #FFCDD2;       /* Borde suave rosado */
