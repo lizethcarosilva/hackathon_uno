@@ -192,9 +192,6 @@ i {
    VARIABLES DEL UI KIT
    ========================================== */
 :root {
-  --bg-cream: #FFF8F2;       /* Fondo crema suave de la navbar */
-  --primary-red: #FF4D5A;    /* Rojo para los iconos SVG */
-  --text-dark: #1F2A5A;      /* Azul oscuro para los textos y la badge */
   --bg-cream: #FFF8F2;          /* Fondo crema exterior */
   --bg-box-cream: #FFFBF7;      /* Fondo contenedor */
   --pink-border: #FFCDD2;       /* Borde suave rosado */
@@ -381,6 +378,25 @@ a.channel-box:hover {
   color: #FFFFFF;
   white-space: nowrap;
 }
+
+.channel-value {
+  display: block;
+  font-family: var(--font-inter);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  
+  /* REGLAS CLAVE CONTRA DESBORDAMIENTO: */
+  white-space: normal;      
+  word-break: break-word;   
+  overflow-wrap: anywhere;  
+}
+
+.channel-box {
+  min-width: 0; 
+}
+
+/* carrito de compras */
 body.cart-body {
   background-color: var(--bg-cream);
   font-family: var(--font-inter);
